@@ -71,7 +71,7 @@ class _ServiceDetailPageState extends State<ServiceDetailPage> {
                               imageUrl: data.images[idx],
                               fit: BoxFit.cover,
                               width: double.infinity,
-                              errorWidget: (_, __, ___) => const Icon(Icons.broken_image, size: 50),
+                              errorWidget: (_, _, _) => const Icon(Icons.broken_image, size: 50),
                             ),
                           ),
                         ),
