@@ -130,7 +130,13 @@ class HomePage extends StatelessWidget {
                         children: [
                           Icon(Icons.search, color: Colors.grey),
                           SizedBox(width: 12),
-                          Text('Search for AC Repair, Cleaning, Plumbing...', style: TextStyle(color: Colors.grey)),
+                          Expanded(
+                            child: Text(
+                              'Search for AC Repair, Cleaning, Plumbing...',
+                              style: TextStyle(color: Colors.grey),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
                         ],
                       ),
                     ),

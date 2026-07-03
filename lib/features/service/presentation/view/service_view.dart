@@ -213,14 +213,14 @@ class _ServiceListPageState extends State<ServiceListPage> {
                   },
                 ),
                 const SizedBox(height: 20),
-                Text('Max Price Limit: ₹${state.maxPriceFilter.toInt()}', style: const TextStyle(fontWeight: FontWeight.bold)),
+                /* Text('Max Price Limit: ₹${state.maxPriceFilter.toInt()}', style: const TextStyle(fontWeight: FontWeight.bold)),
                 Slider(
                   min: 0,
                   max: 2000,
                   divisions: 20,
                   value: state.maxPriceFilter,
                   onChanged: (val) => ctx.read<ServiceBloc>().add(ChangePriceFilterEvent(val, state.maxPriceFilter)),
-                ),
+                ), */
               ],
             ),
           ),
