@@ -91,7 +91,6 @@ lib/
 | `hive_flutter` | ^1.1.0 | Local database for Flutter |
 | `hive` | ^2.2.3 | Core Hive database package |
 | `hive_generator` | ^2.0.1 | Code generator for Hive models |
-| `shared_preferences` | ^2.5.5 | Simple key-value data storage |
 
 ### UI & UX:
 
