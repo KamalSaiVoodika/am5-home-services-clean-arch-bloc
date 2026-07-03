@@ -1,8 +1,10 @@
+import 'package:am5_home_services_clean_arch_bloc/core/presentation/no_internet_screen.dart';
 import 'package:am5_home_services_clean_arch_bloc/features/service/presentation/bloc/service_bloc.dart';
 import 'package:am5_home_services_clean_arch_bloc/features/service/presentation/bloc/service_event.dart';
 import 'package:am5_home_services_clean_arch_bloc/features/service/presentation/bloc/service_state.dart';
 import 'package:am5_home_services_clean_arch_bloc/features/service/presentation/widgets/category_filter_strip.dart';
 import 'package:am5_home_services_clean_arch_bloc/features/service/presentation/widgets/shimmer_grid_or_list.dart';
+import 'package:am5_home_services_clean_arch_bloc/features/service_detail/presentation/view/service_detail_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -82,9 +84,18 @@ class _ServiceListPageState extends State<ServiceListPage> {
                   if (state.status == ServiceStatus.loading && state.rawServices.isEmpty) {
                     return const ShimmerGridOrList();
                   }
+
                   if (state.status == ServiceStatus.failure) {
+                    if (state.errorMessage.contains('No Internet Connection')) {
+                      return NoInternetScreen(
+                        onRetry: () {
+                          context.read<ServiceBloc>().add(const FetchServicesEvent());
+                        },
+                      );
+                    }
                     return Center(child: Text(state.errorMessage));
                   }
+
                   if (state.filteredServices.isEmpty) {
                     return const Center(child: Text('No matching services found.'));
                   }
@@ -114,18 +125,21 @@ class _ServiceListPageState extends State<ServiceListPage> {
           );
         }
         final item = state.filteredServices[index];
-        return Card(
-          margin: const EdgeInsets.only(bottom: 12),
-          child: ListTile(
-            leading: CachedNetworkImage(
-              imageUrl: item.images.isNotEmpty ? item.images.first : '',
-              width: 60,
-              height: 60,
-              fit: BoxFit.cover,
-              errorWidget: (_, _, _) => const Icon(Icons.broken_image),
+        return InkWell(
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ServiceDetailPage(serviceId: item.id))),
+          child: Card(
+            margin: const EdgeInsets.only(bottom: 12),
+            child: ListTile(
+              leading: CachedNetworkImage(
+                imageUrl: item.images.isNotEmpty ? item.images.first : '',
+                width: 60,
+                height: 60,
+                fit: BoxFit.cover,
+                errorWidget: (_, _, _) => const Icon(Icons.broken_image),
+              ),
+              title: Text(item.name, style: const TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: Text('₹${item.price} • Rating: ★ ${item.rating}'),
             ),
-            title: Text(item.name, style: const TextStyle(fontWeight: FontWeight.bold)),
-            subtitle: Text('\$${item.price} • Rating: ★ ${item.rating}'),
           ),
         );
       },
@@ -158,7 +172,7 @@ class _ServiceListPageState extends State<ServiceListPage> {
                     Text(item.name, maxLines: 1, style: const TextStyle(fontWeight: FontWeight.bold)),
                     const SizedBox(height: 4),
                     Text(
-                      '\$${item.price}',
+                      '₹${item.price}',
                       style: const TextStyle(color: Colors.indigo, fontWeight: FontWeight.bold),
                     ),
                     Text('★ ${item.rating}', style: const TextStyle(fontSize: 12, color: Colors.amber)),
@@ -199,7 +213,7 @@ class _ServiceListPageState extends State<ServiceListPage> {
                   },
                 ),
                 const SizedBox(height: 20),
-                Text('Max Price Limit: \$${state.maxPriceFilter.toInt()}', style: const TextStyle(fontWeight: FontWeight.bold)),
+                Text('Max Price Limit: ₹${state.maxPriceFilter.toInt()}', style: const TextStyle(fontWeight: FontWeight.bold)),
                 Slider(
                   min: 0,
                   max: 2000,

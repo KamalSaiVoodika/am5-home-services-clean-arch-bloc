@@ -24,7 +24,6 @@ import 'package:am5_home_services_clean_arch_bloc/features/service_detail/domain
 import 'package:am5_home_services_clean_arch_bloc/features/service_detail/domain/usecases/get_service_details_usecase.dart';
 import 'package:am5_home_services_clean_arch_bloc/features/service_detail/presentation/bloc/service_detail_bloc.dart';
 import 'package:get_it/get_it.dart';
-import 'package:dio/dio.dart';
 import 'package:hive/hive.dart';
 import '../../core/network/dio_client.dart';
 import '../../features/service/domain/repositories/service_repository.dart';
@@ -34,7 +33,7 @@ final sl = GetIt.instance;
 
 Future<void> init() async {
   sl.registerLazySingleton<Box>(() => HiveStorage.getCartBox());
-  sl.registerLazySingleton(() => DioClient(Dio()));
+  sl.registerLazySingleton(() => DioClient());
 
   // ==========================================
   // 1. CART FEATURE

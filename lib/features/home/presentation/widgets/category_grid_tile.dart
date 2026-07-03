@@ -32,7 +32,7 @@ class CategoryGridTile extends StatelessWidget {
         Navigator.push(context, MaterialPageRoute(builder: (_) => const ServiceListPage()));
       },
       child: Container(
-        decoration: BoxDecoration(color: Colors.indigo[50]?.withOpacity(0.6), borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: Colors.indigo[50]?.withValues(alpha: 0.6), borderRadius: BorderRadius.circular(16)),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

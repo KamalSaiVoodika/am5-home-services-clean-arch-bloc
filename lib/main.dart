@@ -4,7 +4,7 @@ import 'package:am5_home_services_clean_arch_bloc/features/booking/presentation/
 import 'package:am5_home_services_clean_arch_bloc/features/cart/presentation/bloc/cart_bloc.dart';
 import 'package:am5_home_services_clean_arch_bloc/features/home/presentation/bloc/home_bloc.dart';
 import 'package:am5_home_services_clean_arch_bloc/features/home/presentation/bloc/home_event.dart';
-import 'package:am5_home_services_clean_arch_bloc/features/home/presentation/view/home_screen.view.dart';
+import 'package:am5_home_services_clean_arch_bloc/features/home/presentation/view/home_page.dart';
 import 'package:am5_home_services_clean_arch_bloc/features/service/presentation/bloc/service_bloc.dart';
 import 'package:am5_home_services_clean_arch_bloc/features/service_detail/presentation/bloc/service_detail_bloc.dart';
 import 'package:flutter/material.dart';
@@ -34,7 +34,7 @@ class HomeServicesApp extends StatelessWidget {
         BlocProvider<BookingBloc>(create: (_) => sl<BookingBloc>()),
       ],
       child: MaterialApp(
-        title: 'Home Services Solution',
+        title: 'AM5 Home Services',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           primarySwatch: Colors.indigo,

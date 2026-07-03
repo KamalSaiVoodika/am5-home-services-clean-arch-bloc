@@ -1,3 +1,4 @@
+import 'package:am5_home_services_clean_arch_bloc/core/presentation/no_internet_screen.dart';
 import 'package:am5_home_services_clean_arch_bloc/features/cart/presentation/bloc/cart_bloc.dart';
 import 'package:am5_home_services_clean_arch_bloc/features/cart/presentation/bloc/cart_event.dart';
 import 'package:am5_home_services_clean_arch_bloc/features/service_detail/presentation/bloc/service_detail_bloc.dart';
@@ -37,7 +38,18 @@ class _ServiceDetailPageState extends State<ServiceDetailPage> {
             if (state.status == DetailStatus.loading || state.status == DetailStatus.initial) {
               return const Center(child: CircularProgressIndicator());
             }
+            /* if (state.status == DetailStatus.failure) {
+              return Center(child: Text(state.errorMessage));
+            } */
+
             if (state.status == DetailStatus.failure) {
+              if (state.errorMessage.contains('No Internet Connection')) {
+                return NoInternetScreen(
+                  onRetry: () {
+                    context.read<ServiceDetailBloc>().add(FetchServiceDetailEvent(widget.serviceId));
+                  },
+                );
+              }
               return Center(child: Text(state.errorMessage));
             }
 
@@ -71,7 +83,7 @@ class _ServiceDetailPageState extends State<ServiceDetailPage> {
                               Text(data.name, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
                               const SizedBox(height: 8),
                               Text(
-                                '\$${data.price.toStringAsFixed(2)}',
+                                '₹${data.price.toStringAsFixed(2)}',
                                 style: const TextStyle(fontSize: 20, color: Colors.indigo, fontWeight: FontWeight.bold),
                               ),
                               const SizedBox(height: 8),
@@ -146,7 +158,7 @@ class _ServiceDetailPageState extends State<ServiceDetailPage> {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: Colors.white,
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, -2))],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 10, offset: const Offset(0, -2))],
       ),
       child: SafeArea(
         child: SizedBox(

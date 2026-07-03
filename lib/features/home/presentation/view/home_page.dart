@@ -1,3 +1,4 @@
+import 'package:am5_home_services_clean_arch_bloc/core/presentation/no_internet_screen.dart';
 import 'package:am5_home_services_clean_arch_bloc/features/cart/presentation/bloc/cart_bloc.dart';
 import 'package:am5_home_services_clean_arch_bloc/features/cart/presentation/bloc/cart_state.dart';
 import 'package:am5_home_services_clean_arch_bloc/features/cart/presentation/view/cart_screen_view.dart';
@@ -47,11 +48,9 @@ class HomePage extends StatelessWidget {
             );
           },
         ),
-        // Added Actions section containing the Cart Icon Badge Component
         actions: [
           BlocBuilder<CartBloc, CartState>(
             builder: (context, cartState) {
-              // Dynamically sum up the quantities of all items currently in the cart box
               final int totalItemsCount = cartState.items.fold(0, (sum, item) => sum + item.quantity);
 
               return Padding(
@@ -92,7 +91,15 @@ class HomePage extends StatelessWidget {
           if (state.status == HomeStatus.loading || state.status == HomeStatus.initial) {
             return const Center(child: CircularProgressIndicator());
           }
+
           if (state.status == HomeStatus.failure) {
+            if (state.errorMessage.contains('No Internet Connection')) {
+              return NoInternetScreen(
+                onRetry: () {
+                  context.read<HomeBloc>().add(const FetchHomeDataEvent());
+                },
+              );
+            }
             return Center(child: Text(state.errorMessage));
           }
 
@@ -130,7 +137,6 @@ class HomePage extends StatelessWidget {
                   ),
                 ),
 
-                // 2. Banner Carousel Slider Frame
                 SizedBox(
                   height: 160,
                   child: PageView.builder(
@@ -145,7 +151,6 @@ class HomePage extends StatelessWidget {
                   ),
                 ),
 
-                // 3. Service Categories Heading & Grid Layout
                 const Padding(
                   padding: EdgeInsets.only(left: 16.0, right: 16.0, top: 24.0, bottom: 12.0),
                   child: Text('Service Categories', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
@@ -162,7 +167,6 @@ class HomePage extends StatelessWidget {
                   },
                 ),
 
-                // 4. Popular Services Section
                 const Padding(
                   padding: EdgeInsets.only(left: 16.0, right: 16.0, top: 28.0, bottom: 12.0),
                   child: Text('Popular Services Today', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
@@ -195,7 +199,7 @@ class HomePage extends StatelessWidget {
                                     height: 90,
                                     width: double.infinity,
                                     fit: BoxFit.cover,
-                                    errorWidget: (_, __, ___) => const Icon(Icons.broken_image),
+                                    errorWidget: (_, _, _) => const Icon(Icons.broken_image),
                                   ),
                                 ),
                                 Padding(
@@ -211,7 +215,7 @@ class HomePage extends StatelessWidget {
                                       ),
                                       const SizedBox(height: 2),
                                       Text(
-                                        '\$${item.price.toStringAsFixed(2)}',
+                                        '₹${item.price.toStringAsFixed(2)}',
                                         style: const TextStyle(color: Colors.indigo, fontWeight: FontWeight.w600, fontSize: 12),
                                       ),
                                       Row(
@@ -273,7 +277,7 @@ class _CategoryGridTile extends StatelessWidget {
         Navigator.push(context, MaterialPageRoute(builder: (_) => const ServiceListPage()));
       },
       child: Container(
-        decoration: BoxDecoration(color: Colors.indigo[50]?.withOpacity(0.6), borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: Colors.indigo[50]?.withValues(alpha: 0.6), borderRadius: BorderRadius.circular(16)),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

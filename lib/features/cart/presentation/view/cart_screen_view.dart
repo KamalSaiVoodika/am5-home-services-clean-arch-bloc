@@ -80,7 +80,7 @@ class _CartPageState extends State<CartPage> {
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
-                                    '\$${item.price.toStringAsFixed(2)}',
+                                    '₹${item.price.toStringAsFixed(2)}',
                                     style: TextStyle(color: Colors.grey[700], fontWeight: FontWeight.w600),
                                   ),
                                 ],
